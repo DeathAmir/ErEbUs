@@ -1,47 +1,55 @@
 # EREBUS
 
-EREBUS is a local-first VPN project with a mixed C++ and Rust architecture.
+EREBUS is a local-first VPN project with a C++17 terminal launcher and a Rust control service.
 
-## Current foundation
+## Current implementation
 
-- C++17 terminal launcher named erebus with a webui command.
-- Rust/Axum control service named erebusd bound only to 127.0.0.1:8787.
-- First-run administrator setup in the browser.
-- Passwords are stored as Argon2id password hashes, never plaintext.
-- Random in-memory admin sessions with HttpOnly and SameSite=Strict cookies.
-- Minimal HTML/CSS/JavaScript administration interface.
+- C++17 terminal launcher with `webui`, `status`, `help`, and `exit`.
+- Rust/Axum local control service bound to `127.0.0.1:8787`.
+- First-run administrator setup and Argon2id password hashing.
+- Local HTML/CSS/JavaScript dashboard; no CDN or remote UI dependencies.
+- Twenty interface languages with RTL/LTR switching.
+- Bundled local Vazirmatn regular and bold font assets under the SIL Open Font License.
+- Protocol catalog for EREBUS/1, WireGuard, OpenVPN, and IKEv2/IPsec.
+- Experimental EREBUS/1 packet header, ChaCha20-Poly1305 datagram codec, and replay-window tests.
+- Noise XX handshake state machine using X25519, ChaChaPoly, and BLAKE2s.
 
-The VPN packet data plane is NOT implemented yet. This repository currently provides the management foundation, not a working VPN tunnel. The next milestone is a documented packet format and handshake built on established cryptographic primitives; do not invent cryptographic algorithms.
+## Important status
+
+**EREBUS is not yet a working VPN.** The current repository does not create a TUN/Wintun interface and does not forward operating-system IP packets. The Noise handshake, packet codec, and UI are foundations only. The handshake-to-traffic-key provisioning, peer identity enrollment, client/node services, platform tunnel adapters, routing, DNS, MTU handling, and end-to-end packet forwarding remain to be implemented and tested.
+
+The WireGuard, OpenVPN, and IKEv2 entries are adapter slots in the protocol catalog, not working integrations yet. Selecting or displaying them does not create a tunnel.
+
+See [EREBUS/1 protocol draft](docs/EREBUS-PROTOCOL-1.md).
 
 ## Build
 
 Requirements: CMake 3.20+, a C++17 compiler, and stable Rust/Cargo.
 
-Configure and build both components:
-
     cmake -S . -B build
     cmake --build build --config Release
 
-CMake builds the Rust service and copies the daemon beside the C++ launcher automatically.
+CMake builds the Rust service and copies the daemon beside the C++ launcher when Cargo is available.
 
-Run erebus (or erebus.exe) and enter:
+Run `erebus` (or `erebus.exe`) and enter:
 
     webui
 
-Your browser opens http://127.0.0.1:8787. On first launch, create an administrator username and password (minimum 12 characters).
+The browser opens `http://127.0.0.1:8787`. On first launch, create an administrator username and password (minimum 12 characters).
 
-## Local data
+## Local files
 
-The Rust service creates data/admin.json beside the launcher. It contains the administrator username and Argon2id password hash. Keep this directory private.
+- `config/protocols.json`: local protocol catalog and EREBUS defaults.
+- `server/web/index.html`: local dashboard shell.
+- `server/web/assets/`: local CSS, JavaScript, translations, and fonts.
+- `data/admin.json`: local administrator username and Argon2id hash.
+
+The dashboard works without an internet connection after the executable is built. Keep the data directory private.
+
+## Languages
+
+English, Persian, German, Arabic, Spanish, French, Portuguese, Russian, Turkish, Chinese (Simplified), Japanese, Korean, Hindi, Urdu, Bengali, Indonesian, Italian, Dutch, Polish, and Ukrainian.
 
 ## Security boundary
 
-The web panel listens on loopback only and is not intended to be exposed to the public internet. Do not port-forward it. Session state is currently in memory and expires after 12 hours or when the service restarts. Production deployment still needs origin/host validation, rate limiting, audit logging, secret rotation, and an external security review.
-
-## Planned components
-
-- erebus: C++ terminal and process controller
-- erebusd: Rust control plane and future tunnel supervisor
-- protocol: versioned EREBUS wire protocol specification
-- client / node: tunnel endpoints
-- web: local administration UI
+The web panel listens on loopback only and is not intended to be exposed to the public internet. Do not port-forward it. Session state is currently in memory and expires after 12 hours or when the service restarts. Production deployment still needs origin/host validation, rate limiting, audit logging, persistent key management, secure peer enrollment, and an external security review.
