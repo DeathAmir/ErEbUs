@@ -1,4 +1,4 @@
-use snow::{Builder, HandshakeState, TransportState};
+use snow::{Builder, HandshakeState, StatelessTransportState};
 
 pub const PATTERN: &str = "Noise_XX_25519_ChaChaPoly_BLAKE2s";
 
@@ -33,8 +33,8 @@ impl NoiseHandshake {
 
     pub fn remote_static(&self) -> Option<&[u8]> { self.state.get_remote_static() }
 
-    pub fn into_transport(self) -> Result<TransportState, snow::Error> {
-        self.state.into_transport_mode()
+    pub fn into_stateless_transport(self) -> Result<StatelessTransportState, snow::Error> {
+        StatelessTransportState::try_from(self.state)
     }
 }
 
@@ -60,12 +60,12 @@ mod tests {
         responder.read_message(&third[..n3], &mut scratch).unwrap();
         assert!(initiator.is_finished());
         assert!(responder.is_finished());
-        let mut tx = initiator.into_transport().unwrap();
-        let mut rx = responder.into_transport().unwrap();
+        let tx = initiator.into_stateless_transport().unwrap();
+        let rx = responder.into_stateless_transport().unwrap();
         let mut encrypted = [0u8; 128];
         let mut decrypted = [0u8; 128];
-        let size = tx.write_message(b"erebus test", &mut encrypted).unwrap();
-        let plain = rx.read_message(&encrypted[..size], &mut decrypted).unwrap();
+        let size = tx.write_message(0, b"erebus test", &mut encrypted).unwrap();
+        let plain = rx.read_message(0, &encrypted[..size], &mut decrypted).unwrap();
         assert_eq!(&decrypted[..plain], b"erebus test");
     }
 }
