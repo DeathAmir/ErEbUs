@@ -53,6 +53,8 @@ async fn main() {
         .route("/assets/app.js", get(app_js))
         .route("/assets/locales.json", get(locales))
         .route("/assets/protocols.json", get(protocols))
+        .route("/assets/fonts/Vazirmatn-Regular.woff2.base64", get(vazir_regular))
+        .route("/assets/fonts/Vazirmatn-Bold.woff2.base64", get(vazir_bold))
         .route("/api/setup", get(setup_status).post(setup))
         .route("/api/login", post(login))
         .route("/api/logout", post(logout))
@@ -77,6 +79,8 @@ async fn app_css() -> Response { static_asset(include_str!("../web/assets/app.cs
 async fn app_js() -> Response { static_asset(include_str!("../web/assets/app.js"), "text/javascript; charset=utf-8") }
 async fn locales() -> Response { static_asset(include_str!("../web/assets/locales.json"), "application/json; charset=utf-8") }
 async fn protocols() -> Response { static_asset(include_str!("../../config/protocols.json"), "application/json; charset=utf-8") }
+async fn vazir_regular() -> Response { static_asset(include_str!("../web/assets/fonts/Vazirmatn-Regular.woff2.base64"), "text/plain; charset=utf-8") }
+async fn vazir_bold() -> Response { static_asset(include_str!("../web/assets/fonts/Vazirmatn-Bold.woff2.base64"), "text/plain; charset=utf-8") }
 
 async fn setup_status(State(state): State<AppState>) -> Json<serde_json::Value> {
     Json(serde_json::json!({ "configured": state.config_path.exists() }))
