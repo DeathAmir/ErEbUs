@@ -22,6 +22,10 @@ The WireGuard, OpenVPN, and IKEv2 entries are adapter slots in the protocol cata
 
 See [EREBUS/1 protocol draft](docs/EREBUS-PROTOCOL-1.md).
 
+## Verification
+
+GitHub Actions runs Rust unit tests for the packet codec and Noise handshake before building the C++ launcher and Rust service on Linux and Windows.
+
 ## Build
 
 Requirements: CMake 3.20+, a C++17 compiler, and stable Rust/Cargo.
