@@ -42,6 +42,13 @@ void open_dashboard() {
 
 int main(int argc, char** argv) {
     const auto directory = executable_directory(argc > 0 ? argv[0] : "erebus");
+    std::error_code directory_error;
+    std::filesystem::current_path(directory, directory_error);
+    if (directory_error) {
+        std::cerr << "Could not switch to the application directory.\n";
+        return 1;
+    }
+
     std::cout << "EREBUS Control Console\n";
     std::cout << "Type help to see available commands.\n\n";
 

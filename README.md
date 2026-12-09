@@ -4,10 +4,10 @@ EREBUS is a local-first VPN project with a mixed C++ and Rust architecture.
 
 ## Current foundation
 
-- C++17 terminal launcher (erebus) with a webui command.
-- Rust/Axum control service (erebusd) bound only to 127.0.0.1:8787.
+- C++17 terminal launcher named erebus with a webui command.
+- Rust/Axum control service named erebusd bound only to 127.0.0.1:8787.
 - First-run administrator setup in the browser.
-- Passwords are stored as Argon2 password hashes, never plaintext.
+- Passwords are stored as Argon2id password hashes, never plaintext.
 - Random in-memory admin sessions with HttpOnly and SameSite=Strict cookies.
 - Minimal HTML/CSS/JavaScript administration interface.
 
@@ -17,22 +17,14 @@ The VPN packet data plane is NOT implemented yet. This repository currently prov
 
 Requirements: CMake 3.20+, a C++17 compiler, and stable Rust/Cargo.
 
-Build the Rust control service:
-
-    cd server
-    cargo build --release
-
-Build the C++ console:
+Configure and build both components:
 
     cmake -S . -B build
     cmake --build build --config Release
 
-Place the Rust executable beside the C++ launcher:
+CMake builds the Rust service and copies the daemon beside the C++ launcher automatically.
 
-- Windows: server/target/release/erebusd.exe beside erebus.exe
-- Linux: server/target/release/erebusd beside erebus
-
-Then run the launcher and enter:
+Run erebus (or erebus.exe) and enter:
 
     webui
 
@@ -40,7 +32,7 @@ Your browser opens http://127.0.0.1:8787. On first launch, create an administrat
 
 ## Local data
 
-The Rust service creates data/admin.json in its working directory. It contains the administrator username and Argon2 password hash. Keep this directory private.
+The Rust service creates data/admin.json beside the launcher. It contains the administrator username and Argon2id password hash. Keep this directory private.
 
 ## Security boundary
 
