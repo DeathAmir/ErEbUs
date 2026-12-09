@@ -5,7 +5,7 @@ pub const MAGIC: [u8; 4] = *b"ERBS";
 pub const VERSION: u8 = 1;
 pub const HEADER_LEN: usize = 26;
 pub const TAG_LEN: usize = 16;
-pub const MAX_PACKET: usize = 65507;
+pub const MAX_PACKET: usize = 65465;
 const REPLAY_WINDOW: u64 = 1024;
 
 #[derive(Debug, PartialEq, Eq)]
@@ -30,7 +30,7 @@ pub struct SessionCipher { cipher: ChaCha20Poly1305, session_id: u64, nonce_pref
 
 impl SessionCipher {
     pub fn new(key: [u8; 32], session_id: u64, nonce_prefix: [u8; 4]) -> Self {
-        Self { cipher: ChaCha20Poly1305::new((&key).into()), session_id, nonce_prefix }
+        Self { cipher: ChaCha20Poly1305::new_from_slice(&key).expect("ChaCha20-Poly1305 requires a 32-byte key"), session_id, nonce_prefix }
     }
 
     fn header(&self, kind: u8, flags: u16, counter: u64, length: u16) -> [u8; HEADER_LEN] {
@@ -60,7 +60,7 @@ impl SessionCipher {
 
     pub fn open(&self, frame: &[u8], replay: &mut ReplayWindow) -> Result<(u8, u16, u64, Vec<u8>), WireError> {
         if frame.len() < HEADER_LEN + TAG_LEN { return Err(WireError::TooShort); }
-        if frame[..4] != MAGIC { return Err(WireError::BadMagic); }
+        if frame[..4] != MAGIC[..] { return Err(WireError::BadMagic); }
         if frame[4] != VERSION { return Err(WireError::BadVersion); }
         let length = u16::from_be_bytes([frame[24], frame[25]]) as usize;
         if frame.len() != HEADER_LEN + length + TAG_LEN { return Err(WireError::BadLength); }
@@ -90,6 +90,6 @@ mod tests {
         let mut replay = ReplayWindow::new();
         let opened = rx.open(&frame, &mut replay).unwrap();
         assert_eq!(opened, (1, 0, 5, b"ip packet".to_vec()));
-        assert_eq!(rx.open(&frame, &mut replay), Err(WireError::Replay));
+        assert_eq!(rx.open(&frame, &mut replay), Err(WireError::Replay));\n        let mut altered = frame.clone();\n        altered[HEADER_LEN] ^= 0x40;\n        let mut fresh_replay = ReplayWindow::new();\n        assert_eq!(rx.open(&altered, &mut fresh_replay), Err(WireError::Authentication));
     }
 }
