@@ -15,5 +15,5 @@ jobs:
       - uses: lukka/get-cmake@latest
       - name: Configure
         run: cmake -S . -B build
-      - name: Build C++ launcher and Rust service
+      - name: Test Rust protocol and handshake\n        run: cargo test --manifest-path server/Cargo.toml\n      - name: Build C++ launcher and Rust service
         run: cmake --build build --config Release
