@@ -55,7 +55,8 @@
     "systemUi": "System UI",
     "vazirFont": "Vazir / Vazirmatn local",
     "rxTx": "RX / TX",
-    "noTunnel": "No tunnel interface is active."
+    "noTunnel": "No tunnel interface is active.",
+    "replayWindow": "Replay window"
   },
   "fa": {
     "app": "کنترل EREBUS",
@@ -113,7 +114,8 @@
     "systemUi": "فونت سیستم",
     "vazirFont": "وزیر / وزیرمتن محلی",
     "rxTx": "دریافت / ارسال",
-    "noTunnel": "هیچ رابط تونلی فعالی وجود ندارد."
+    "noTunnel": "هیچ رابط تونلی فعالی وجود ندارد.",
+    "replayWindow": "پنجره ضد بازپخش"
   },
   "de": {
     "app": "EREBUS Steuerung",
@@ -171,7 +173,8 @@
     "systemUi": "Systemschrift",
     "vazirFont": "Vazir / Vazirmatn lokal",
     "rxTx": "Empfang / Senden",
-    "noTunnel": "Keine Tunnel-Schnittstelle aktiv."
+    "noTunnel": "Keine Tunnel-Schnittstelle aktiv.",
+    "replayWindow": "Replay-Fenster"
   },
   "ar": {
     "app": "لوحة تحكم EREBUS",
@@ -229,7 +232,8 @@
     "systemUi": "خط النظام",
     "vazirFont": "وزير محلي",
     "rxTx": "استقبال / إرسال",
-    "noTunnel": "لا توجد واجهة نفق نشطة."
+    "noTunnel": "لا توجد واجهة نفق نشطة.",
+    "replayWindow": "نافذة منع إعادة التشغيل"
   },
   "es": {
     "app": "Control EREBUS",
@@ -287,7 +291,8 @@
     "systemUi": "Fuente del sistema",
     "vazirFont": "Vazir / Vazirmatn local",
     "rxTx": "RX / TX",
-    "noTunnel": "No hay una interfaz de túnel activa."
+    "noTunnel": "No hay una interfaz de túnel activa.",
+    "replayWindow": "Ventana antirrepetición"
   },
   "fr": {
     "app": "Contrôle EREBUS",
@@ -345,7 +350,8 @@
     "systemUi": "Police système",
     "vazirFont": "Vazir / Vazirmatn local",
     "rxTx": "RX / TX",
-    "noTunnel": "Aucune interface de tunnel active."
+    "noTunnel": "Aucune interface de tunnel active.",
+    "replayWindow": "Fenêtre anti-rejeu"
   },
   "pt": {
     "app": "Controle EREBUS",
@@ -403,7 +409,8 @@
     "systemUi": "Fonte do sistema",
     "vazirFont": "Vazir / Vazirmatn local",
     "rxTx": "RX / TX",
-    "noTunnel": "Nenhuma interface de túnel está ativa."
+    "noTunnel": "Nenhuma interface de túnel está ativa.",
+    "replayWindow": "Janela antirrepetição"
   },
   "ru": {
     "app": "Панель EREBUS",
@@ -461,7 +468,8 @@
     "systemUi": "Системный шрифт",
     "vazirFont": "Локальный Vazir / Vazirmatn",
     "rxTx": "Приём / Передача",
-    "noTunnel": "Туннельный интерфейс не активен."
+    "noTunnel": "Туннельный интерфейс не активен.",
+    "replayWindow": "Окно защиты от повтора"
   },
   "tr": {
     "app": "EREBUS Kontrol",
@@ -519,7 +527,8 @@
     "systemUi": "Sistem yazı tipi",
     "vazirFont": "Yerel Vazir / Vazirmatn",
     "rxTx": "Alım / Gönderim",
-    "noTunnel": "Etkin tünel arayüzü yok."
+    "noTunnel": "Etkin tünel arayüzü yok.",
+    "replayWindow": "Tekrar koruma penceresi"
   },
   "zh": {
     "app": "EREBUS 控制台",
@@ -577,7 +586,8 @@
     "systemUi": "系统字体",
     "vazirFont": "本地 Vazir / Vazirmatn",
     "rxTx": "接收 / 发送",
-    "noTunnel": "没有活动的隧道接口。"
+    "noTunnel": "没有活动的隧道接口。",
+    "replayWindow": "防重放窗口"
   },
   "ja": {
     "app": "EREBUS 管理",
@@ -635,7 +645,8 @@
     "systemUi": "システムフォント",
     "vazirFont": "ローカル Vazir / Vazirmatn",
     "rxTx": "受信 / 送信",
-    "noTunnel": "有効なトンネルインターフェースはありません。"
+    "noTunnel": "有効なトンネルインターフェースはありません。",
+    "replayWindow": "リプレイ防止ウィンドウ"
   },
   "ko": {
     "app": "EREBUS 관리",
@@ -693,7 +704,8 @@
     "systemUi": "시스템 글꼴",
     "vazirFont": "로컬 Vazir / Vazirmatn",
     "rxTx": "수신 / 송신",
-    "noTunnel": "활성 터널 인터페이스가 없습니다."
+    "noTunnel": "활성 터널 인터페이스가 없습니다.",
+    "replayWindow": "재전송 방지 창"
   },
   "hi": {
     "app": "EREBUS नियंत्रण",
@@ -751,7 +763,8 @@
     "systemUi": "सिस्टम फ़ॉन्ट",
     "vazirFont": "स्थानीय Vazir / Vazirmatn",
     "rxTx": "प्राप्त / भेजा",
-    "noTunnel": "कोई सक्रिय टनल इंटरफ़ेस नहीं है।"
+    "noTunnel": "कोई सक्रिय टनल इंटरफ़ेस नहीं है।",
+    "replayWindow": "रीप्ले सुरक्षा विंडो"
   },
   "ur": {
     "app": "EREBUS کنٹرول",
@@ -809,7 +822,8 @@
     "systemUi": "سسٹم فونٹ",
     "vazirFont": "مقامی وزیر / وزیرمتن",
     "rxTx": "وصول / ارسال",
-    "noTunnel": "کوئی فعال ٹنل انٹرفیس نہیں۔"
+    "noTunnel": "کوئی فعال ٹنل انٹرفیس نہیں۔",
+    "replayWindow": "ری پلے ونڈو"
   },
   "bn": {
     "app": "EREBUS নিয়ন্ত্রণ",
@@ -867,7 +881,8 @@
     "systemUi": "সিস্টেম ফন্ট",
     "vazirFont": "স্থানীয় Vazir / Vazirmatn",
     "rxTx": "গ্রহণ / প্রেরণ",
-    "noTunnel": "কোনো সক্রিয় টানেল ইন্টারফেস নেই।"
+    "noTunnel": "কোনো সক্রিয় টানেল ইন্টারফেস নেই।",
+    "replayWindow": "রিপ্লে সুরক্ষা উইন্ডো"
   },
   "id": {
     "app": "Kontrol EREBUS",
@@ -925,7 +940,8 @@
     "systemUi": "Font sistem",
     "vazirFont": "Vazir / Vazirmatn lokal",
     "rxTx": "Terima / Kirim",
-    "noTunnel": "Tidak ada antarmuka tunnel yang aktif."
+    "noTunnel": "Tidak ada antarmuka tunnel yang aktif.",
+    "replayWindow": "Jendela anti-pemutaran ulang"
   },
   "it": {
     "app": "Controllo EREBUS",
@@ -983,7 +999,8 @@
     "systemUi": "Carattere di sistema",
     "vazirFont": "Vazir / Vazirmatn locale",
     "rxTx": "RX / TX",
-    "noTunnel": "Nessuna interfaccia tunnel attiva."
+    "noTunnel": "Nessuna interfaccia tunnel attiva.",
+    "replayWindow": "Finestra anti-replay"
   },
   "nl": {
     "app": "EREBUS-bediening",
@@ -1041,7 +1058,8 @@
     "systemUi": "Systeemlettertype",
     "vazirFont": "Lokale Vazir / Vazirmatn",
     "rxTx": "Ontvangen / Verzonden",
-    "noTunnel": "Er is geen actieve tunnelinterface."
+    "noTunnel": "Er is geen actieve tunnelinterface.",
+    "replayWindow": "Replayvenster"
   },
   "pl": {
     "app": "Panel EREBUS",
@@ -1099,7 +1117,8 @@
     "systemUi": "Czcionka systemowa",
     "vazirFont": "Lokalny Vazir / Vazirmatn",
     "rxTx": "Odbiór / Wysyłanie",
-    "noTunnel": "Brak aktywnego interfejsu tunelu."
+    "noTunnel": "Brak aktywnego interfejsu tunelu.",
+    "replayWindow": "Okno antyreplay"
   },
   "uk": {
     "app": "Керування EREBUS",
@@ -1157,7 +1176,8 @@
     "systemUi": "Системний шрифт",
     "vazirFont": "Локальний Vazir / Vazirmatn",
     "rxTx": "Прийом / Надсилання",
-    "noTunnel": "Активний тунельний інтерфейс відсутній."
+    "noTunnel": "Активний тунельний інтерфейс відсутній.",
+    "replayWindow": "Вікно захисту від повторів"
   },
   "ja2": {
     "app": "EREBUS 관리",
