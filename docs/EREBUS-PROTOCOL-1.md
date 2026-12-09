@@ -18,13 +18,13 @@ Handshake pattern: `Noise_XX_25519_ChaChaPoly_BLAKE2s`.
 - Static and ephemeral key agreement: X25519 as defined by Noise.
 - Handshake encryption: ChaChaPoly from Noise.
 - Handshake hash: BLAKE2s.
-- Datagram payload authentication: ChaCha20-Poly1305.
+- Datagram payload authentication: Noise stateless transport using the negotiated ChaChaPoly cipher.
 - Each direction MUST use a different 256-bit traffic key and a different 32-bit nonce prefix.
 - A traffic key MUST only be installed after the Noise handshake and peer identity policy have succeeded.
 - Peer static keys must be pinned or checked against a trusted enrollment record. A successful unauthenticated XX handshake alone does not establish an authorized identity.
 - Traffic keys must be rotated by establishing a new session; never reuse a nonce under the same key.
 
-The current source contains a Noise XX handshake state machine and a separate authenticated datagram codec. The session manager that securely provisions directional datagram keys from the completed handshake is not yet integrated. Do not deploy the current draft as a VPN.
+The current source contains a Noise XX handshake state machine and a datagram codec built on Noise's stateless transport state. The stateless transport mode accepts an explicit packet nonce, so authenticated UDP datagrams can be received out of order while the application replay window rejects duplicates and stale counters. The runtime session manager, peer identity policy, and tunnel adapter are not yet integrated. Do not deploy the current draft as a VPN.
 
 ## Datagram layout
 
@@ -42,7 +42,7 @@ All integer fields are unsigned and network byte order.
 | 26 | variable | Ciphertext |
 | end - 16 | 16 | Poly1305 authentication tag |
 
-The 26-byte header is authenticated as AEAD associated data. The encrypted payload length must exactly match the header length plus the 16-byte authentication tag. Unknown versions, invalid lengths, wrong session IDs, failed tags, and replayed counters are rejected.
+The 26-byte header is duplicated at the beginning of the encrypted plaintext and compared byte-for-byte with the visible routing header after decryption. This authenticates the visible fields without relying on unauthenticated metadata. The encrypted plaintext length must equal 26 plus the declared packet length; the encrypted datagram adds a 16-byte authentication tag. Unknown versions, invalid lengths, wrong session IDs, failed tags, and replayed counters are rejected.
 
 ## Message types
 
