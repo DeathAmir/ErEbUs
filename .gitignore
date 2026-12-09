@@ -1,0 +1,4 @@
+/build/
+/server/target/
+/data/
+*.log
