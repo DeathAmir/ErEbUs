@@ -9,13 +9,15 @@ pub struct NoiseHandshake {
 impl NoiseHandshake {
     pub fn initiator(static_private_key: &[u8]) -> Result<Self, snow::Error> {
         let params = PATTERN.parse().expect("valid Noise protocol name");
-        let state = Builder::new(params).local_private_key(static_private_key).build_initiator()?;
+        let builder = Builder::new(params).local_private_key(static_private_key)?;
+        let state = builder.build_initiator()?;
         Ok(Self { state })
     }
 
     pub fn responder(static_private_key: &[u8]) -> Result<Self, snow::Error> {
         let params = PATTERN.parse().expect("valid Noise protocol name");
-        let state = Builder::new(params).local_private_key(static_private_key).build_responder()?;
+        let builder = Builder::new(params).local_private_key(static_private_key)?;
+        let state = builder.build_responder()?;
         Ok(Self { state })
     }
 
