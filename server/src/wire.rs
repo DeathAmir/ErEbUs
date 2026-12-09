@@ -90,6 +90,10 @@ mod tests {
         let mut replay = ReplayWindow::new();
         let opened = rx.open(&frame, &mut replay).unwrap();
         assert_eq!(opened, (1, 0, 5, b"ip packet".to_vec()));
-        assert_eq!(rx.open(&frame, &mut replay), Err(WireError::Replay));\n        let mut altered = frame.clone();\n        altered[HEADER_LEN] ^= 0x40;\n        let mut fresh_replay = ReplayWindow::new();\n        assert_eq!(rx.open(&altered, &mut fresh_replay), Err(WireError::Authentication));
+        assert_eq!(rx.open(&frame, &mut replay), Err(WireError::Replay));
+        let mut altered = frame.clone();
+        altered[HEADER_LEN] ^= 0x40;
+        let mut fresh_replay = ReplayWindow::new();
+        assert_eq!(rx.open(&altered, &mut fresh_replay), Err(WireError::Authentication));
     }
 }
