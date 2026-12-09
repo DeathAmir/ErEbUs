@@ -2,10 +2,38 @@
   "schema_version": 1,
   "default_backend": "erebus",
   "backends": [
-    {"id":"erebus","name":"EREBUS/1","enabled":true,"status":"experimental","transport":"udp","description":"Native EREBUS framing with Noise-based session establishment and authenticated encryption."},
-    {"id":"wireguard","name":"WireGuard","enabled":false,"status":"adapter_required","transport":"udp","description":"Requires a WireGuard-compatible system backend and interface configuration."},
-    {"id":"openvpn","name":"OpenVPN","enabled":false,"status":"adapter_required","transport":"udp_or_tcp","description":"Requires OpenVPN binaries or a supported library backend."},
-    {"id":"ikev2","name":"IKEv2 / IPsec","enabled":false,"status":"adapter_required","transport":"ipsec","description":"Requires operating-system IPsec integration and platform-specific configuration."}
+    {
+      "id": "erebus",
+      "name": "EREBUS/1",
+      "enabled": false,
+      "status": "experimental",
+      "transport": "udp",
+      "description": "Experimental draft. Noise XX handshake and authenticated datagram framing exist as separate modules; packet tunnel integration is pending."
+    },
+    {
+      "id": "wireguard",
+      "name": "WireGuard",
+      "enabled": false,
+      "status": "adapter_required",
+      "transport": "udp",
+      "description": "Requires a WireGuard-compatible system backend and interface configuration."
+    },
+    {
+      "id": "openvpn",
+      "name": "OpenVPN",
+      "enabled": false,
+      "status": "adapter_required",
+      "transport": "udp_or_tcp",
+      "description": "Requires OpenVPN binaries or a supported library backend."
+    },
+    {
+      "id": "ikev2",
+      "name": "IKEv2 / IPsec",
+      "enabled": false,
+      "status": "adapter_required",
+      "transport": "ipsec",
+      "description": "Requires operating-system IPsec integration and platform-specific configuration."
+    }
   ],
   "erebus": {
     "wire_version": 1,
@@ -15,5 +43,6 @@
     "max_udp_payload": 1200,
     "key_rotation_seconds": 3600,
     "keepalive_seconds": 25
-  }
+  },
+  "tunnel_ready": false
 }
