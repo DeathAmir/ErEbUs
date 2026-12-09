@@ -104,6 +104,18 @@ mod tests {
     }
 
     #[test]
+    fn udp_frames_can_arrive_out_of_order() {
+        let (tx_state, rx_state) = transport_pair();
+        let tx = SessionCipher::new(tx_state, 101);
+        let rx = SessionCipher::new(rx_state, 101);
+        let first = tx.seal(2, 0, 10, b"first").unwrap();
+        let second = tx.seal(2, 0, 11, b"second").unwrap();
+        let mut replay = ReplayWindow::new();
+        assert_eq!(rx.open(&second, &mut replay).unwrap().3, b"second".to_vec());
+        assert_eq!(rx.open(&first, &mut replay).unwrap().3, b"first".to_vec());
+    }
+
+    #[test]
     fn encrypted_frame_round_trip_and_replay_rejection() {
         let (tx_state, rx_state) = transport_pair();
         let tx = SessionCipher::new(tx_state, 99);
